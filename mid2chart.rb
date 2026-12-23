@@ -223,6 +223,7 @@ end
 
 if __FILE__ == $PROGRAM_NAME
   require "optparse"
+  require "fileutils"
 
   opts = { speed: 1.0, inspect: false, map: {} }
   parser = OptionParser.new do |o|
@@ -257,6 +258,6 @@ if __FILE__ == $PROGRAM_NAME
     opp_info = Midi.extract_notes(Midi.parse_file(opts[:opp]))
     chart    = ChartMatrix.translate(bf_info: bf_info, opp_info: opp_info, speed: opts[:speed], sustain_ms: opts[:sustain_ms], pitch_overrides: opts[:map])
     lua      = ChartMatrix.to_lua(chart)
-    opts[:out] ? File.write(opts[:out], lua + "\n") : puts(lua)
+    if opts[:out] FileUtils.mkdir_p(File.dirname(opts[:out])) File.write(opts[:out], lua + "\n") else puts(lua) end
   end
 end
