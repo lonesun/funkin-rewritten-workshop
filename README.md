@@ -6,7 +6,7 @@ This is a companion repo for [`funkin-rewritten`](https://github.com/htv04/funki
 
 Right now, `cli.rb` acts as the main entry point for compiling FNF levels and their audio files. It pulls in `mid2chart.rb` and `opus2vorbis.rb` to handle MIDI-to-chart conversion and audio encoding, respectively, allowing you to quickly turn your compositions into playable levels. Although, this setup is still in its early stages, so the repo isn't exactly "plug-and-play" yet; it currently only automates the process of converting MIDI files to chart files and encoding audio to the required format, but `funkin-rewritten` also requires manual integration of these assets into the game.
 
-**Prerequisites:** Ruby needs to be installed, and `ffmpeg` / `ffprobe` for Ogg Vorbis audio conversion.
+**Prerequisites:** [**Ruby**](https://www.ruby-lang.org/en/documentation/installation/) needs to be installed, and [`ffmpeg`](https://ffmpeg.org/download.html) / [`ffprobe`](https://ffmpeg.org/ffprobe.html) for Ogg Vorbis audio conversion. (Note: `ffprobe` comes bundled with `ffmpeg`.)
 
 ## Usage
 
