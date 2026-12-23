@@ -258,6 +258,6 @@ if __FILE__ == $PROGRAM_NAME
     opp_info = Midi.extract_notes(Midi.parse_file(opts[:opp]))
     chart    = ChartMatrix.translate(bf_info: bf_info, opp_info: opp_info, speed: opts[:speed], sustain_ms: opts[:sustain_ms], pitch_overrides: opts[:map])
     lua      = ChartMatrix.to_lua(chart)
-    if opts[:out] FileUtils.mkdir_p(File.dirname(opts[:out])) File.write(opts[:out], lua + "\n") else puts(lua) end
+    if opts[:out] then FileUtils.mkdir_p(File.dirname(opts[:out])); File.write(opts[:out], lua + "\n") else puts(lua) end
   end
 end
