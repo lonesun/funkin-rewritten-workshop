@@ -1,0 +1,12 @@
+[package]
+name = "funkin_workshop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# anyhow = "1.0.105"
+druid_tool = { path = "../../druid_tool" }
+clap = "4.6.10"
+midly = "0.5.3"
+roxmltree = "0.21.2"
+zip = "9.9.0"
